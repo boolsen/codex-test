@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battleship Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Battleship</h1>
+        <p class="subtitle">Place your fleet, then sink the computer's ships before it sinks yours.</p>
+      </header>
+
+      <section class="controls">
+        <div>
+          <h2>Fleet Placement</h2>
+          <p id="placement-help">Click your grid to place the selected ship.</p>
+          <p id="next-ship"></p>
+        </div>
+        <div class="button-row">
+          <button id="rotate-btn" type="button">Rotate: Horizontal</button>
+          <button id="randomize-btn" type="button">Randomize My Fleet</button>
+          <button id="reset-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <p id="status" class="status">Place all ships to begin.</p>
+
+      <section class="boards">
+        <div class="board-wrapper">
+          <h2>Your Grid</h2>
+          <div id="player-grid" class="grid" aria-label="Player board"></div>
+        </div>
+        <div class="board-wrapper">
+          <h2>Computer Grid</h2>
+          <div id="computer-grid" class="grid" aria-label="Computer board"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

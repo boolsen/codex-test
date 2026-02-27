@@ -1,0 +1,139 @@
+:root {
+  --bg: #0d1b2a;
+  --panel: #1b263b;
+  --cell: #415a77;
+  --cell-hover: #5f7ca0;
+  --ship: #8fb3d9;
+  --hit: #ef476f;
+  --miss: #ced4da;
+  --text: #f8f9fa;
+  --ok: #06d6a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0d1b2a, #1b263b);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  width: min(1100px, 95vw);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.controls,
+.board-wrapper {
+  background: rgba(27, 38, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#next-ship {
+  margin-top: 0.5rem;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  color: #fff;
+  background: #3a86ff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.status {
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 4px solid var(--ok);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(24px, 1fr));
+  gap: 3px;
+  user-select: none;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--cell);
+}
+
+#player-grid .cell.placeable:hover {
+  background: var(--cell-hover);
+  cursor: pointer;
+}
+
+#computer-grid .cell.targetable:hover {
+  background: #6f94be;
+  cursor: crosshair;
+}
+
+.cell.ship {
+  background: var(--ship);
+}
+
+.cell.hit {
+  background: var(--hit);
+}
+
+.cell.miss {
+  background: var(--miss);
+}
+
+.cell.ship.hit {
+  background: #d90429;
+}
